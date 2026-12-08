@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blocked IP List — BrandBase</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="/">BrandBase</a>
+    <div class="links">
+      <a href="/security-dashboard" data-route="/security-dashboard">Dashboard</a>
+      <a href="/event-logs" data-route="/event-logs">Event Logs</a>
+      <a href="/system-alerts" data-route="/system-alerts">System Alerts</a>
+      <a href="/blocked-ips" data-route="/blocked-ips">Blocked IPs</a>
+      <a href="/activity-overview" data-route="/activity-overview">Activity</a>
+      <a href="/shield-settings" data-route="/shield-settings">Shield Settings</a>
+      <a href="/threat-reports" data-route="/threat-reports">Threat Reports</a>
+      <a href="/security-health" data-route="/security-health">Security Health</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>Blocked IP List</h1>
+        <p>Addresses refused by Shield 5 before they reach the app.</p>
+      </div>
+      <button class="btn" id="refresh" type="button">Refresh</button>
+    </div>
+
+    <section class="card">
+      <h2 class="section-title">Add an address</h2>
+      <form id="block-form" class="block-form">
+        <label class="field">
+          <span>IP address</span>
+          <input class="text-input" id="ip-input" name="ip" placeholder="203.0.113.24" autocomplete="off" required>
+        </label>
+        <label class="field">
+          <span>Reason</span>
+          <input class="text-input" id="reason-input" name="reason" placeholder="Repeated brute-force attempts" autocomplete="off" maxlength="120">
+        </label>
+        <button class="btn primary" type="submit">Block address</button>
+      </form>
+      <p class="form-status" id="form-status" role="status"></p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Blacklisted addresses</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>IP address</th>
+              <th>Reason</th>
+              <th>Blocked at</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ip-rows"></tbody>
+        </table>
+      </div>
+      <p class="table-note" id="ip-count"></p>
+    </section>
+  </main>
+
+  <script type="module" src="/blocked-ips.js"></script>
+</body>
+</html>

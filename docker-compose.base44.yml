@@ -1,0 +1,24 @@
+services:
+  brandbase:
+    image: node:22
+    working_dir: /app
+    command: ["node", "--watch", "server.js"]
+    volumes:
+      - ./brandbase:/app
+      - brandbase-data:/data
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATA_DIR=/data
+      - BASE44_PREVIEW_MODE
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: on-failure
+
+volumes:
+  brandbase-data:

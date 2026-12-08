@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Alerts — BrandBase</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="/">BrandBase</a>
+    <div class="links">
+      <a href="/security-dashboard" data-route="/security-dashboard">Dashboard</a>
+      <a href="/event-logs" data-route="/event-logs">Event Logs</a>
+      <a href="/system-alerts" data-route="/system-alerts">System Alerts</a>
+      <a href="/blocked-ips" data-route="/blocked-ips">Blocked IPs</a>
+      <a href="/activity-overview" data-route="/activity-overview">Activity</a>
+      <a href="/shield-settings" data-route="/shield-settings">Shield Settings</a>
+      <a href="/threat-reports" data-route="/threat-reports">Threat Reports</a>
+      <a href="/security-health" data-route="/security-health">Security Health</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>System Alerts</h1>
+        <p>Live feed of threats and unauthorized access attempts stopped by the shields.</p>
+      </div>
+      <div class="filters">
+        <label class="field">
+          <span>Severity</span>
+          <select id="severity-filter">
+            <option value="all">All alerts</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+            <option value="info">Info</option>
+          </select>
+        </label>
+        <button class="btn" id="refresh" type="button">Refresh</button>
+      </div>
+    </div>
+
+    <p class="live-state" id="live-state" role="status">Connecting…</p>
+
+    <ul class="alert-list" id="alert-feed" aria-live="polite"></ul>
+    <p class="table-note" id="alert-count"></p>
+  </main>
+
+  <script type="module" src="/system-alerts.js"></script>
+</body>
+</html>

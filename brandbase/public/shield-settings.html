@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shield Configuration — BrandBase</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="/">BrandBase</a>
+    <div class="links">
+      <a href="/security-dashboard" data-route="/security-dashboard">Dashboard</a>
+      <a href="/event-logs" data-route="/event-logs">Event Logs</a>
+      <a href="/system-alerts" data-route="/system-alerts">System Alerts</a>
+      <a href="/blocked-ips" data-route="/blocked-ips">Blocked IPs</a>
+      <a href="/activity-overview" data-route="/activity-overview">Activity</a>
+      <a href="/shield-settings" data-route="/shield-settings">Shield Settings</a>
+      <a href="/threat-reports" data-route="/threat-reports">Threat Reports</a>
+      <a href="/security-health" data-route="/security-health">Security Health</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>Shield Configuration</h1>
+        <p>Turn individual shields on or off and tune the rule thresholds.</p>
+      </div>
+    </div>
+
+    <form id="settings-form">
+      <section class="section">
+        <h2 class="section-title">Shields</h2>
+        <div class="settings-list">
+          <div class="setting-row">
+            <div><strong>1 — XSS Protection</strong><small>Rejects script payloads in paths, queries and request bodies.</small></div>
+            <label class="switch"><input type="checkbox" id="shield-1"><span></span></label>
+          </div>
+          <div class="setting-row">
+            <div><strong>2 — Virus / Malicious File Block</strong><small>Refuses executable uploads and payloads above the size threshold.</small></div>
+            <label class="switch"><input type="checkbox" id="shield-2"><span></span></label>
+          </div>
+          <div class="setting-row">
+            <div><strong>3 — SQL Injection Block</strong><small>Stops injection patterns before they reach the app.</small></div>
+            <label class="switch"><input type="checkbox" id="shield-3"><span></span></label>
+          </div>
+          <div class="setting-row">
+            <div><strong>4 — Fake Login Block</strong><small>Blocks probes for admin panels and secret files.</small></div>
+            <label class="switch"><input type="checkbox" id="shield-4"><span></span></label>
+          </div>
+          <div class="setting-row">
+            <div><strong>5 — Spam &amp; Bot Block</strong><small>Denies known attack tools and throttles heavy clients.</small></div>
+            <label class="switch"><input type="checkbox" id="shield-5"><span></span></label>
+          </div>
+          <div class="setting-row">
+            <div><strong>6 — Secure Headers</strong><small>Sends framing, MIME, transport and referrer rules with every response.</small></div>
+            <label class="switch"><input type="checkbox" id="shield-6"><span></span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Rule thresholds</h2>
+        <div class="settings-list">
+          <div class="setting-row">
+            <div><strong>Requests per minute</strong><small>Shield 5 blocks a client that goes above this rate.</small></div>
+            <input class="number-input" type="number" id="rate-limit" min="10" max="10000" step="1" aria-label="Requests per minute">
+          </div>
+          <div class="setting-row">
+            <div><strong>Maximum body size (KB)</strong><small>Shield 2 rejects uploads and payloads larger than this.</small></div>
+            <input class="number-input" type="number" id="max-body" min="16" max="102400" step="1" aria-label="Maximum body size in kilobytes">
+          </div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Save settings</button>
+        <span class="save-status" id="save-status" role="status"></span>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="/shield-settings.js"></script>
+</body>
+</html>

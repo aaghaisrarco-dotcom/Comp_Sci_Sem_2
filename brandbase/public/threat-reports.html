@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threat Reports — BrandBase</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="/">BrandBase</a>
+    <div class="links">
+      <a href="/security-dashboard" data-route="/security-dashboard">Dashboard</a>
+      <a href="/event-logs" data-route="/event-logs">Event Logs</a>
+      <a href="/system-alerts" data-route="/system-alerts">System Alerts</a>
+      <a href="/blocked-ips" data-route="/blocked-ips">Blocked IPs</a>
+      <a href="/activity-overview" data-route="/activity-overview">Activity</a>
+      <a href="/shield-settings" data-route="/shield-settings">Shield Settings</a>
+      <a href="/threat-reports" data-route="/threat-reports">Threat Reports</a>
+      <a href="/security-health" data-route="/security-health">Security Health</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>Threat Reports</h1>
+        <p>How blocked attacks trend across the last 24 hours.</p>
+      </div>
+      <button class="btn" id="refresh" type="button">Refresh</button>
+    </div>
+
+    <section class="grid stat-grid" id="summary"></section>
+
+    <section class="section">
+      <h2 class="section-title">Blocked attacks per hour</h2>
+      <div class="chart-wrap" id="hourly-chart"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Breakdown by shield</h2>
+      <div class="bars" id="shield-bars"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/threat-reports.js"></script>
+</body>
+</html>
