@@ -6,6 +6,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = process.env.DATA_DIR || path.join(here, '.data');
 const FILE = path.join(DATA_DIR, 'store.json');
 const MAX_EVENTS = 500;
+const MAX_BLACKLIST = 500;
+const MAX_ACTIVITY = 200;
 
 export const SHIELDS = {
   1: 'XSS Protection',
@@ -22,6 +24,8 @@ const defaults = () => ({
     thresholds: { rateLimitPerMin: 120, maxBodyKB: 1024 },
   },
   events: [],
+  blacklist: [],
+  activity: [],
 });
 
 let state = defaults();
@@ -37,6 +41,8 @@ export async function init() {
         thresholds: { ...base.settings.thresholds, ...(parsed.settings?.thresholds || {}) },
       },
       events: Array.isArray(parsed.events) ? parsed.events.slice(0, MAX_EVENTS) : [],
+      blacklist: Array.isArray(parsed.blacklist) ? parsed.blacklist.slice(0, MAX_BLACKLIST) : [],
+      activity: Array.isArray(parsed.activity) ? parsed.activity.slice(0, MAX_ACTIVITY) : [],
     };
   } catch {
     // first run: keep the defaults
@@ -76,6 +82,40 @@ export function recordEvent({ shield, ip, method, path: target, detail }) {
     detail,
   });
   if (state.events.length > MAX_EVENTS) state.events.length = MAX_EVENTS;
+  persist();
+}
+
+export const getBlacklist = () => state.blacklist;
+export const isBlocked = (ip) => state.blacklist.some((entry) => entry.ip === ip);
+
+export function addBlockedIp({ ip, reason }) {
+  if (isBlocked(ip)) return null;
+  const entry = { ip, reason: reason || 'Manual block', time: new Date().toISOString() };
+  state.blacklist.unshift(entry);
+  if (state.blacklist.length > MAX_BLACKLIST) state.blacklist.length = MAX_BLACKLIST;
+  persist();
+  return entry;
+}
+
+export function removeBlockedIp(ip) {
+  const before = state.blacklist.length;
+  state.blacklist = state.blacklist.filter((entry) => entry.ip !== ip);
+  if (state.blacklist.length === before) return false;
+  persist();
+  return true;
+}
+
+export const getActivity = (limit = 200) => state.activity.slice(0, limit);
+
+export function recordActivity({ ip, path: target, userAgent }) {
+  state.activity.unshift({
+    id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`,
+    time: new Date().toISOString(),
+    ip,
+    page: target,
+    userAgent: String(userAgent || 'unknown').slice(0, 160),
+  });
+  if (state.activity.length > MAX_ACTIVITY) state.activity.length = MAX_ACTIVITY;
   persist();
 }
 
