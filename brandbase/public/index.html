@@ -7,6 +7,16 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <nav class="topnav">
+    <a class="brand" href="/">BrandBase</a>
+    <div class="links">
+      <a href="/security-dashboard" data-route="/security-dashboard">Dashboard</a>
+      <a href="/event-logs" data-route="/event-logs">Event Logs</a>
+      <a href="/shield-settings" data-route="/shield-settings">Shield Settings</a>
+      <a href="/threat-reports" data-route="/threat-reports">Threat Reports</a>
+    </div>
+  </nav>
+
   <main>
     <header>
       <p class="eyebrow">BrandBase</p>
@@ -18,36 +28,38 @@
       <li>
         <span class="num">1</span>
         <div class="body"><strong>XSS Protection</strong><small>Script payloads are rejected and a strict content policy is enforced.</small></div>
-        <em>Active</em>
+        <em class="pill on">Active</em>
       </li>
       <li>
         <span class="num">2</span>
         <div class="body"><strong>Virus / Malicious File Block</strong><small>Executable and script uploads are refused.</small></div>
-        <em>Active</em>
+        <em class="pill on">Active</em>
       </li>
       <li>
         <span class="num">3</span>
         <div class="body"><strong>SQL Injection Block</strong><small>Injection patterns never reach the app.</small></div>
-        <em>Active</em>
+        <em class="pill on">Active</em>
       </li>
       <li>
         <span class="num">4</span>
         <div class="body"><strong>Fake Login Block</strong><small>Probes for admin panels and secret files are stopped.</small></div>
-        <em>Active</em>
+        <em class="pill on">Active</em>
       </li>
       <li>
         <span class="num">5</span>
         <div class="body"><strong>Spam &amp; Bot Block</strong><small>Attack tools are denied and heavy traffic is throttled.</small></div>
-        <em>Active</em>
+        <em class="pill on">Active</em>
       </li>
       <li>
         <span class="num">6</span>
         <div class="body"><strong>Secure Headers</strong><small>Framing, MIME sniffing, transport and referrer rules are set.</small></div>
-        <em>Active</em>
+        <em class="pill on">Active</em>
       </li>
     </ul>
 
     <footer>BrandBase Store is protected.</footer>
   </main>
+
+  <script type="module" src="/common.js"></script>
 </body>
 </html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Logs — BrandBase</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="/">BrandBase</a>
+    <div class="links">
+      <a href="/security-dashboard" data-route="/security-dashboard">Dashboard</a>
+      <a href="/event-logs" data-route="/event-logs">Event Logs</a>
+      <a href="/shield-settings" data-route="/shield-settings">Shield Settings</a>
+      <a href="/threat-reports" data-route="/threat-reports">Threat Reports</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>Event Logs</h1>
+        <p>Every incident and attempt blocked by the six shields.</p>
+      </div>
+      <div class="filters">
+        <label class="field">
+          <span>Shield</span>
+          <select id="shield-filter">
+            <option value="all">All shields</option>
+            <option value="1">1 — XSS Protection</option>
+            <option value="2">2 — Virus / Malicious File Block</option>
+            <option value="3">3 — SQL Injection Block</option>
+            <option value="4">4 — Fake Login Block</option>
+            <option value="5">5 — Spam &amp; Bot Block</option>
+            <option value="6">6 — Secure Headers</option>
+          </select>
+        </label>
+        <button class="btn" id="refresh" type="button">Refresh</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Shield</th>
+            <th>Method</th>
+            <th>Path</th>
+            <th>Client IP</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody id="event-rows"></tbody>
+      </table>
+    </div>
+    <p class="table-note" id="event-count"></p>
+  </main>
+
+  <script type="module" src="/event-logs.js"></script>
+</body>
+</html>
